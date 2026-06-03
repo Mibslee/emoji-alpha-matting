@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emoji-alpha-matting"
+version = "1.0.0"
+description = "AI background removal for emoji sticker packs - BiRefNet + shape mask + smart hole detection"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Shane" }]
+keywords = ["emoji", "matting", "background-removal", "BiRefNet", "rembg", "sticker", "wechat"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+# 快速原型 (rembg, 3秒/张)
+rembg = ["rembg[cpu]>=2.0"]
+# 推荐 (BiRefNet, 10秒/张, 边缘最锐利)
+birefnet = ["transformers>=4.40", "torch>=2.0", "torchvision>=0.15"]
+# 完整安装
+full = ["rembg[cpu]>=2.0", "transformers>=4.40", "torch>=2.0", "torchvision>=0.15"]
+
+[project.scripts]
+emoji-matting = "emoji_alpha_matting.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourname/emoji-alpha-matting"
+Repository = "https://github.com/yourname/emoji-alpha-matting"
+Issues = "https://github.com/yourname/emoji-alpha-matting/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+emoji_alpha_matting = ["py.typed"]

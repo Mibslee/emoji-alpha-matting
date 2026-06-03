@@ -1,0 +1,61 @@
+# ShaneStudio Skill Taxonomy (v1)
+#
+# This YAML schema is the canonical contract between any skill in the
+# ShaneStudio series and the cross-skill tooling (e.g. shane-studio-cli,
+# shane-studio-hub). All skills MUST export a `SHANE_STUDIO_SKILL` dict
+# in their top-level __init__.py matching this schema.
+
+version: "1.0"
+
+# Required fields
+id: shane-emoji-matting           # kebab-case, prefix "shane-" recommended
+series: shane-studio-skills        # constant: identifies the series
+position: 1                       # 1-indexed order in the series (1 = first)
+schema_version: "1.0"             # which version of this schema you implement
+
+# Recommended fields
+version: "1.0.0"                  # semver of this skill
+display_name: "Shane: Emoji Matting"
+summary: "AI background removal for emoji sticker packs"
+homepage: "https://github.com/Mibslee/emoji-alpha-matting"
+license: "MIT"
+authors:
+  - name: "Shane · ShaneStudio"
+    email: "shanestudio_ai@163.com"
+
+# Composition graph
+composes_with:                    # Skills that can consume this one as a library
+  - shane-wechat-emoji-studio
+  - shane-image-bg-replacer
+
+composed_by: []                   # Skills this one depends on (none for v1)
+
+# Cross-skill integration points
+entry_points:
+  python: "emoji_alpha_matting.EmojiMatting"
+  cli: "emoji-matting"
+
+# Tags for discovery
+tags:
+  - matting
+  - alpha-channel
+  - sticker-pack
+  - wechat
+  - image-processing
+  - ai
+  - birefnet
+
+# Resource hints for tooling
+backends:
+  - id: birefnet
+    name: BiRefNet
+    license: MIT
+    size_mb: 754
+    quality: high
+    speed: medium
+  - id: rembg
+    name: rembg
+    license: MIT
+    size_mb: 168
+    quality: medium
+    speed: fast
