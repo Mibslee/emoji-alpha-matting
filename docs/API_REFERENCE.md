@@ -103,11 +103,11 @@ config = MattingConfig(tool="birefnet", padding=-1)
 ### `process()`
 
 ```python
-emojis = matting.process(
-    source="path/to/pack.png",  # or PIL.Image
+result = matting.process(
+    source="path/to/pack.png",      # or Path or PIL.Image
     output_dir="path/to/output/",
-    banner_color="#FF8C00",      # override config.banner_color
-    overwrite=False,              # v1.1+
+    banner=True,                    # generate banner.jpg (default True)
+    banner_color="#FF8C00",         # override config.banner_color (str hex or RGB tuple)
 )
 ```
 
@@ -118,21 +118,20 @@ emojis = matting.process(
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `source` | `str \| Path \| PIL.Image` | required | Input image path or already-loaded PIL Image |
-| `output_dir` | `str \| Path` | required | Where to write emoji_*.png and banner.jpg |
-| `banner_color` | `tuple \| str \| None` | `None` | Override `config.banner_color` |
-| `overwrite` | `bool` | `False` | If `True`, overwrite existing files in `output_dir` |
+| `output_dir` | `str \| Path` | required | Where to write `emoji_*.png` and `banner.jpg` |
+| `banner` | `bool` | `True` | If `False`, skip banner generation |
+| `banner_color` | `str \| tuple \| None` | `None` | Override `config.banner_color`. `None` = use config. `"#FF8C00"` or `(255, 140, 0)` |
 
 **Returns:**
 
 ```python
-List[Dict[str, Any]]  # where each dict has:
-# {
-#     "name": "emoji_01_play.png",    # filename in output_dir
-#     "path": "/abs/path/to/emoji_01_play.png",
-#     "size": (240, 240),
-#     "source_bbox": (x1, y1, x2, y2),  # bbox in source image
-#     "alpha_pixels": 12345,             # count of opaque pixels
-# }
+{
+    "emojis": [
+        {"path": "/abs/path/emoji_01_play.png", "name": "play", "index": 1, "valid": True},
+        ...
+    ],
+    "banner": "/abs/path/banner.jpg" | None,   # None if banner=False or banner_color=None
+}
 ```
 
 **Raises:**
@@ -144,18 +143,20 @@ List[Dict[str, Any]]  # where each dict has:
 **Example:**
 
 ```python
-from pathlib import Path
 import json
+from pathlib import Path
 from emoji_alpha_matting import EmojiMatting
 
-matting = EmojiMatting()
-emojis = matting.process("pack.png", "out/")
-for e in emojis:
-    print(f"{e['name']}: {e['size']}, alpha={e['alpha_pixels']}px")
-
+matting = EmojiMatting(tool="birefnet", padding=8)
+result = matting.process(
+    source="pack.png",
+    output_dir="out/",
+    banner_color="#FF8C00",   # hex string works too
+)
+print(f"Generated {len(result['emojis'])} stickers + banner at {result['banner']}")
 # Save metadata
-(Path("out/") / "metadata.json").write_text(
-    json.dumps(emojis, indent=2, default=str)
+Path("out/metadata.json").write_text(
+    json.dumps(result, indent=2, default=str)
 )
 ```
 

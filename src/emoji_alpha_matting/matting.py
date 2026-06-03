@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 import os
+import time
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
@@ -47,6 +48,7 @@ class EmojiMatting:
         source: str | os.PathLike,
         output_dir: str | os.PathLike,
         banner: bool = True,
+        banner_color=None,
     ) -> dict:
         """处理一张源图，输出 12 个透明 PNG + banner。
 
@@ -63,6 +65,12 @@ class EmojiMatting:
         """
         source = os.path.expanduser(str(source))
         output_dir = os.path.expanduser(str(output_dir))
+        if not os.path.isfile(source):
+            raise FileNotFoundError(
+                f"源图不存在: {source}\n"
+                f"  - 绝对/相对路径都行, 文件后缀 .png/.jpg/.jpeg/.webp 都支持\n"
+                f"  - 例: emoji-matting 肥暹.png out/"
+            )
         os.makedirs(output_dir, exist_ok=True)
 
         # 1. 加载源图
@@ -73,9 +81,16 @@ class EmojiMatting:
 
         # 2. AI 抠图
         print(f"[emoji-matting] 抠图工具: {self.config.tool}")
+        # 给用户反馈: BiRefNet 首次跑要加载模型(754MB), 后续每次 ~10s
+        if self.config.tool == 'birefnet':
+            print(f"[emoji-matting] ⏳ 加载 BiRefNet 模型 + 推理 (首次 ~30s 含下载, 后续 ~10s)...")
+        else:
+            print(f"[emoji-matting] ⏳ rembg 推理 (首次 ~5s 含下载, 后续 ~3s)...")
+        t0 = time.time()
         alpha = get_alpha(img, tool=self.config.tool)
+        t_ai = time.time() - t0
         foreground = alpha > 128
-        print(f"[emoji-matting] 前景像素: {foreground.sum()}/{foreground.size} "
+        print(f"[emoji-matting] ✅ AI 抠图完成 ({t_ai:.1f}s) — 前景像素: {foreground.sum()}/{foreground.size} "
               f"({foreground.sum()/foreground.size*100:.1f}%)")
 
         # 3. 找 cat 连通域
@@ -115,10 +130,15 @@ class EmojiMatting:
 
         # 5. Banner
         banner_path = None
-        if banner:
+        if banner and self.config.banner_color is not None:
+            # 优先用 process() 的 override，否则用 config
+            bc = banner_color if banner_color is not None else self.config.banner_color
+            # 兼容 hex 字符串
+            if isinstance(bc, str) and bc.startswith('#'):
+                bc = tuple(int(bc[i:i+2], 16) for i in (1, 3, 5))
             banner_img = make_banner(
                 arr, cats, foreground,
-                banner_color=self.config.banner_color,
+                banner_color=bc,
                 target_h=self.config.banner_target_h,
                 n_cats=self.config.banner_n_cats,
                 target_size_for_extract=self.config.target_size,

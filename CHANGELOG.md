@@ -18,3 +18,12 @@
   - `肥暹.png` (2048×1536, 12 cats)
   - `肥暹 2.jpg` (1706×1279, 12 cats)
   - `肥暹 3.png` (2048×1536, 12 cats)
+
+### CLI/UX polish (post-v1.0.0)
+
+- `--version` flag → prints `emoji-matting 1.0.0`
+- `--list-tools` → shows which backends are installed with install hints
+- AI matting progress log: `⏳ 加载 BiRefNet 模型 + 推理 (首次 ~30s 含下载, 后续 ~10s)...` → `✅ AI 抠图完成 (10.3s)`
+- Friendly `FileNotFoundError` for missing source image (with example command)
+- 1 new test (`test_missing_source_friendly_error`) → 6/6 tests pass
+- README: added "🚫 不用 vs ✅ 用了：3 个真实场景" comparison section (单包 / 审被驳回 / 批量 60 张)

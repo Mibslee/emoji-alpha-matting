@@ -130,6 +130,23 @@ def test_full_pipeline_synthetic():
             print(f"✅ test_full_pipeline_synthetic (12 valid, banner ok)")
 
 
+def test_missing_source_friendly_error():
+    """Test that missing source file gives a friendly error, not a traceback."""
+    import tempfile
+    from unittest.mock import patch
+    with patch('emoji_alpha_matting.matting.get_alpha'):
+        matting = EmojiMatting(tool='rembg')
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                matting.process('/nonexistent/path/does_not_exist.png', tmp)
+            except FileNotFoundError as e:
+                assert '源图不存在' in str(e)
+                assert 'emoji-matting' in str(e)  # example command shown
+                print("✅ test_missing_source_friendly_error")
+                return
+            raise AssertionError("Expected FileNotFoundError for missing source")
+
+
 if __name__ == '__main__':
     import os
     test_find_cats_simple()
@@ -137,4 +154,5 @@ if __name__ == '__main__':
     test_validate_image()
     test_extract_cat_synthetic()
     test_full_pipeline_synthetic()
+    test_missing_source_friendly_error()
     print("\n🎉 All tests passed!")

@@ -3,6 +3,7 @@
 import argparse
 import sys
 
+from . import __version__
 from .matting import EmojiMatting
 
 
@@ -15,10 +16,15 @@ def main():
   emoji-matting source.png out/
   emoji-matting source.png out/ --tool birefnet
   emoji-matting source.png out/ --padding 16 --banner-color "#FFB6C1"
+  emoji-matting --version
+  emoji-matting --list-tools
         """,
     )
-    parser.add_argument('source', help='源图路径 (PNG/JPG)')
-    parser.add_argument('output_dir', help='输出目录')
+    parser.add_argument('--version', action='version', version=f'emoji-matting {__version__}')
+    parser.add_argument('--list-tools', action='store_true',
+                        help='列出可用 backend + 安装状态')
+    parser.add_argument('source', nargs='?', help='源图路径 (PNG/JPG)')
+    parser.add_argument('output_dir', nargs='?', help='输出目录')
     parser.add_argument(
         '--tool', default='birefnet',
         choices=['birefnet', 'rembg'],
@@ -42,6 +48,29 @@ def main():
     )
 
     args = parser.parse_args()
+
+    # --list-tools: 打印 backend 状态后退出
+    if args.list_tools:
+        print(f"emoji-matting {__version__}\n")
+        print("可用 backend:\n")
+        for name, pkg, install_hint in [
+            ('birefnet', 'transformers + torch + torchvision',
+             'pip install "emoji-alpha-matting[birefnet]"'),
+            ('rembg', 'rembg[cpu]',
+             'pip install "emoji-alpha-matting[rembg]"'),
+        ]:
+            try:
+                __import__(pkg.split(' + ')[0].split('[')[0])
+                status = '✅ 已安装'
+            except ImportError:
+                status = '❌ 未安装'
+            print(f"  {name:10s} {status:12s} → {install_hint}")
+        print()
+        return 0
+
+    # --version 已经由 argparse 处理
+    if not args.source or not args.output_dir:
+        parser.error("需要 source 和 output_dir (或用 --version / --list-tools)")
 
     # 解析 banner 颜色
     banner_color = (255, 140, 0)
