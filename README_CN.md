@@ -415,9 +415,8 @@ emoji-alpha-matting/
 │   ├── POSTPROCESS_GUIDE.md     # 白边、阴影、alpha 量化
 │   ├── TROUBLESHOOTING.md       # 常见错误 + 解决方案
 │   ├── CONTRIBUTING_DEV.md      # 架构、测试、发布
-│   └── SHANE_STUDIO_SKILLS_ROADMAP.md  # 系列愿景
-├── templates/                   # v2+ 系列复用模板
-│   ├── SKILL_TAXONOMY.yaml      # 规范的 SHANE_STUDIO_SKILL dict schema
+├── templates/                   # 复用模板
+│   ├── SKILL_TAXONOMY.yaml      # 规范的 skill metadata schema
 │   └── README.md
 ├── assets/                      # demo 图（真实，非占位）
 └── pyproject.toml
@@ -434,48 +433,9 @@ emoji-alpha-matting/
 | [📖 **API_REFERENCE.md**](docs/API_REFERENCE.md) | 完整 Python API + CLI + 错误码 | 20 分钟 |
 | [❓ **FAQ.md**](docs/FAQ.md) | 最常见问答 | 5 分钟 |
 | [🎨 **POSTPROCESS_GUIDE.md**](docs/POSTPROCESS_GUIDE.md) | 白边、阴影、alpha 量化（微信风格）| 10 分钟 |
-| [🌟 **SHANE_STUDIO_SKILLS_ROADMAP.md**](docs/SHANE_STUDIO_SKILLS_ROADMAP.md) | 系列愿景、命名、可组合性 | 10 分钟 |
 | [🛠 **TROUBLESHOOTING.md**](docs/TROUBLESHOOTING.md) | 10+ 常见错误 + 解决方案 | 5 分钟 |
 | [🧠 **algorithm.md**](docs/algorithm.md) | 算法流程详解 | 15 分钟 |
 | [🤝 **CONTRIBUTING_DEV.md**](docs/CONTRIBUTING_DEV.md) | 给贡献者：架构、测试、发布 | 15 分钟 |
-
----
-
-## 🌟 ShaneStudio Skills 系列一员
-
-这是**第一个**开源的 AI 创意工作流 skill。
-
-| # | Skill | 状态 |
-|---|---|---|
-| **v1** | **`emoji-alpha-matting`** ← *就是你正在用的* | ✅ 已发布 |
-| v2 | `wechat-emoji-studio`（端到端微信提审）| 🔨 开发中 |
-| v3 | `image-bg-replacer`（换背景，不只去背）| 💡 计划中 |
-| v4 | `vector-memory`（持久化语义记忆）| 💡 计划中 |
-| v5 | `audio-stem-splitter`（人声/鼓/贝斯分离）| 💡 计划中 |
-| v6 | `subtitle-burner`（视频字幕烧录）| 💡 计划中 |
-| v7 | `pdf-table-extractor`（PDF → CSV/Excel）| 💡 计划中 |
-| v8 | `code-reviewer`（AI PR 审查）| 💡 计划中 |
-| v9 | `dataset-curator`（训练数据清洗）| 💡 计划中 |
-| v10 | `chrome-tab-summarizer`（MCP 服务器）| 💡 计划中 |
-
-**跨 skill 可组合性：**
-
-```python
-# 今天：emoji-alpha-matting 作为库被调用
-from emoji_alpha_matting import EmojiMatting
-
-# 明天：其他 ShaneStudio skill 会 import 它
-# (v2 计划) wechat-emoji-studio 内部用 EmojiMatting
-# (v3 计划) image-bg-replacer 复用二值化流水线
-```
-
-**系列约定**（见 [SKILL_TAXONOMY.yaml](templates/SKILL_TAXONOMY.yaml)）：
-- 命名：全链路 `<kebab-case>`
-- 每个 skill 在顶层 `__init__.py` 暴露 `SHANE_STUDIO_SKILL` dict
-- 统一 doc 结构（`docs/COOKBOOK.md`、`docs/DEPLOYMENT.md`、`docs/API_REFERENCE.md`）
-- 统一 CI（GitHub Actions：Ubuntu + macOS × Python 3.11/3.12/3.13）
-
-**完整愿景 → [SHANE_STUDIO_SKILLS_ROADMAP.md](docs/SHANE_STUDIO_SKILLS_ROADMAP.md)**
 
 ---
 

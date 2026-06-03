@@ -1,7 +1,7 @@
-# ShaneStudio Skill Template — v1
+# Skill Template — v1
 
-This directory contains the **reusable templates** for any future ShaneStudio skill.
-**Do not modify these files when building emoji-alpha-matting** — they are for v2+ skills.
+This directory contains the **reusable templates** for skill projects.
+**Do not modify these files when building emoji-alpha-matting.**
 
 ## Files
 
@@ -17,8 +17,8 @@ This directory contains the **reusable templates** for any future ShaneStudio sk
 ## How to use
 
 ```bash
-# When starting a new skill:
-cp -r templates/* ../shane-new-skill/
+# When starting a new project:
+cp -r templates/* ../new-skill/
 # Then customize placeholders
 ```
 

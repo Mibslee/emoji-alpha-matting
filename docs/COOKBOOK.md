@@ -521,7 +521,7 @@ client.run(os.environ["DISCORD_BOT_TOKEN"])
 
 ## 🎓 More recipes coming soon
 
-- 🧠 Combine with other ShaneStudio skills (vector-memory, wechat-emoji-studio)
+- 🧠 Combine with other AI tools (vector DBs, image gen pipelines)
 - 📱 iOS Shortcut that runs on-device
 - 🎬 GIF / video sticker support (v2.0+)
 - 🌈 Multi-color banner generator (gradient)

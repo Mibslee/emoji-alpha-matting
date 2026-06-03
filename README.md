@@ -358,7 +358,6 @@ Test source: 2048×1536 PNG, 3.93MB, 12 emoji grid (M2 MacBook Pro, CPU only):
 - [🍳 Cookbook (10+ recipes)](docs/COOKBOOK.md)
 - [🚀 Deployment (5 methods)](docs/DEPLOYMENT.md)
 - [📖 API Reference](docs/API_REFERENCE.md)
-- [🌟 Part of ShaneStudio Skills Series](docs/SHANE_STUDIO_SKILLS_ROADMAP.md)
 - [🛠 Development](#-development)
 - [🗺 Roadmap](#-roadmap)
 - [🤝 Contributing](#-contributing)
@@ -411,9 +410,8 @@ emoji-alpha-matting/
 │   ├── POSTPROCESS_GUIDE.md     # outline, shadow, alpha quantize
 │   ├── TROUBLESHOOTING.md       # common errors + fixes
 │   ├── CONTRIBUTING_DEV.md      # architecture, tests, release
-│   └── SHANE_STUDIO_SKILLS_ROADMAP.md  # series vision
-├── templates/                   # reusable for v2+ skills in the series
-│   ├── SKILL_TAXONOMY.yaml      # canonical SHANE_STUDIO_SKILL dict schema
+├── templates/                   # reusable templates
+│   ├── SKILL_TAXONOMY.yaml      # canonical skill metadata schema
 │   └── README.md
 ├── assets/                      # demo images (real, not placeholder)
 └── pyproject.toml
@@ -430,48 +428,9 @@ emoji-alpha-matting/
 | [📖 **API_REFERENCE.md**](docs/API_REFERENCE.md) | Full Python API + CLI + error codes | 20 min |
 | [❓ **FAQ.md**](docs/FAQ.md) | Most-asked questions, quick answers | 5 min |
 | [🎨 **POSTPROCESS_GUIDE.md**](docs/POSTPROCESS_GUIDE.md) | Outline, shadow, alpha quantize for WeChat-style stickers | 10 min |
-| [🌟 **SHANE_STUDIO_SKILLS_ROADMAP.md**](docs/SHANE_STUDIO_SKILLS_ROADMAP.md) | Series vision, naming, composition | 10 min |
 | [🛠 **TROUBLESHOOTING.md**](docs/TROUBLESHOOTING.md) | 10+ common errors + fixes | 5 min |
 | [🧠 **algorithm.md**](docs/algorithm.md) | Pipeline deep-dive | 15 min |
 | [🤝 **CONTRIBUTING_DEV.md**](docs/CONTRIBUTING_DEV.md) | For contributors: arch, tests, release | 15 min |
-
----
-
-## 🌟 Part of the ShaneStudio Skills Series
-
-This is the **first skill** in a planned series of AI-powered open-source skills for creative workflows.
-
-| # | Skill | Status |
-|---|---|---|
-| **v1** | **`emoji-alpha-matting`** ← *you are here* | ✅ Shipped |
-| v2 | `wechat-emoji-studio` (end-to-end WeChat submission) | 🔨 In dev |
-| v3 | `image-bg-replacer` (replace BG, not just remove) | 💡 Planned |
-| v4 | `vector-memory` (persistent semantic memory) | 💡 Planned |
-| v5 | `audio-stem-splitter` (vocals / drums / bass) | 💡 Planned |
-| v6 | `subtitle-burner` (styled video subtitles) | 💡 Planned |
-| v7 | `pdf-table-extractor` (PDF → CSV/Excel) | 💡 Planned |
-| v8 | `code-reviewer` (AI PR reviewer) | 💡 Planned |
-| v9 | `dataset-curator` (training data cleanup) | 💡 Planned |
-| v10 | `chrome-tab-summarizer` (MCP server) | 💡 Planned |
-
-**Cross-skill composability:**
-
-```python
-# Today: emoji-alpha-matting as a library
-from emoji_alpha_matting import EmojiMatting
-
-# Tomorrow: other ShaneStudio skills will import it
-# (planned in v2) wechat-emoji-studio will use EmojiMatting internally
-# (planned in v3) image-bg-replacer will reuse the binarization pipeline
-```
-
-**Series conventions** (see [SKILL_TAXONOMY.yaml](templates/SKILL_TAXONOMY.yaml)):
-- Naming: `<kebab-case>` everywhere
-- Each skill exports a `SHANE_STUDIO_SKILL` dict in its top-level `__init__.py`
-- Common doc structure (`docs/COOKBOOK.md`, `docs/DEPLOYMENT.md`, `docs/API_REFERENCE.md`)
-- Common CI (.github/workflows/tests.yml on Ubuntu + macOS × 3.11/3.12/3.13)
-
-**Read the full vision → [SHANE_STUDIO_SKILLS_ROADMAP.md](docs/SHANE_STUDIO_SKILLS_ROADMAP.md)**
 
 ---
 
